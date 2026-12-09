@@ -1,0 +1,13 @@
+{
+  "name": "uncommon-room-guest-badges",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test badge-tools.test.mjs",
+    "validate": "node badge-tools.mjs validate guests.example.json",
+    "build": "node build-site.mjs",
+    "validate:local": "node badge-tools.mjs validate guests.json",
+    "build:local": "node badge-tools.mjs build guests.json output"
+  },
+  "engines": {"node": ">=20"}
+}

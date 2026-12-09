@@ -1,0 +1,22 @@
+# Publish an explicit allowlist only. Actual event files stay local.
+*
+!/.gitignore
+!/README.md
+!/package.json
+!/badge-tools.mjs
+!/badge-tools.test.mjs
+!/badge.schema.json
+!/build-site.mjs
+!/guests.example.json
+!/roster.example.csv
+!/print-layout.example.json
+!/.github/
+!/.github/workflows/
+!/.github/workflows/pages.yml
+!/assets/
+!/assets/ethical-tech-colab.png
+!/assets/uncommon-room.svg
+!/assets/palette.svg
+!/assets/LUCIDE-LICENSE.txt
+!/assets/JetBrainsMono-Regular.ttf
+!/assets/JetBrainsMono-OFL.txt

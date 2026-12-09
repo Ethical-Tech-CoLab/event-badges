@@ -1,0 +1,148 @@
+{
+  "$schema": "./badge.schema.json",
+  "schema_version": "1.0",
+  "event": {
+    "id": "badge-framework-demo",
+    "name": "THE UNCOMMON ROOM",
+    "date": "2026-12-14",
+    "location": "Fictional demonstration",
+    "research_date": "2026-12-09",
+    "invitation_url": "https://ethical-tech-colab.github.io/land/uncommon-room.html",
+    "source_csv": "roster.example.csv",
+    "source_registration_count": 5,
+    "design": "ivory",
+    "print_layout": null,
+    "brand_approved": false,
+    "font_approved": false
+  },
+  "brand": {
+    "website_url": "https://ethical-tech-colab.github.io/website/",
+    "ethical_tech_colab": {
+      "name": "Ethical Tech CoLab",
+      "logo": "assets\\ethical-tech-colab.png",
+      "source_url": "https://ethical-tech-colab.github.io/website/etc-logo.png",
+      "attribution": "Ethical Tech CoLab. Original logo retained for provenance only; not rendered on badge faces."
+    },
+    "uncommon_room": {
+      "name": "THE UNCOMMON ROOM",
+      "logo": "assets\\uncommon-room.svg",
+      "source_url": "https://ethical-tech-colab.github.io/land/uncommon-room.html",
+      "attribution": "The Uncommon Room / Ethical Tech CoLab. SVG adaptation of the invitation CSS mark; not supplied master artwork."
+    },
+    "style": {
+      "paper": "#f3efe6",
+      "paper_light": "#faf7f0",
+      "ink": "#191918",
+      "wine": "#642e39",
+      "serif": "\"Iowan Old Style\", Baskerville, \"Times New Roman\", serif",
+      "sans": "Inter, \"Helvetica Neue\", Arial, sans-serif",
+      "mono": "\"JetBrains Mono\", monospace",
+      "mono_font": {
+        "path": "assets\\JetBrainsMono-Regular.ttf",
+        "source_url": "https://github.com/JetBrains/JetBrainsMono/blob/master/fonts/ttf/JetBrainsMono-Regular.ttf",
+        "license": "SIL Open Font License 1.1",
+        "license_path": "assets\\JetBrainsMono-OFL.txt"
+      },
+      "source_url": "https://ethical-tech-colab.github.io/land/uncommon-room.html",
+      "font_note": "Serif and sans stacks follow the invitation and depend on installed faces. The stacked host uses embedded JetBrains Mono Regular under SIL OFL 1.1."
+    }
+  },
+  "graphics": {
+    "palette": {
+      "path": "assets\\palette.svg",
+      "label": "Art example",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/palette.svg",
+      "license": "ISC",
+      "license_path": "assets\\LUCIDE-LICENSE.txt",
+      "attribution": "Palette: Lucide / ISC",
+      "note": "Fictional demo assignment, not a claim about a real person's interests."
+    }
+  },
+  "sources": {
+    "demo-background": {
+      "url": "https://example.org/",
+      "label": "Fictional fixture only - replace with an actual supporting professional source",
+      "access": "guest_confirmed"
+    }
+  },
+  "approvals": {},
+  "guests": [
+    {
+      "id": "demo-alex",
+      "registration_ids": ["demo-001","demo-002"],
+      "entity_kind": "person",
+      "first_name": "Alex",
+      "last_name": "Example",
+      "title": "Design Researcher",
+      "organization": "Example Studio",
+      "tags": ["Human-centered design","Creative research","Community building"],
+      "background_summary": "Fictional demonstration profile for testing badge layout. This is not a real attendee or researched biography.",
+      "profile_url": "https://example.org/",
+      "match_status": "matched",
+      "match_notes": "Synthetic matched fixture. Two fabricated registrations demonstrate explicit duplicate reconciliation.",
+      "source_ids": ["demo-background"],
+      "search_query": "\"Alex Example\" fictional demonstration",
+      "graphic": null,
+      "special_review": null
+    },
+    {
+      "id": "demo-jordan",
+      "registration_ids": ["demo-003"],
+      "entity_kind": "person",
+      "first_name": "Jordan",
+      "last_name": "Sample",
+      "title": "Product Designer",
+      "organization": "Sample Collective",
+      "tags": ["Product design","Creative technology","Speculative art"],
+      "background_summary": "Fictional demonstration profile with an illustrative palette graphic. It does not describe a real guest.",
+      "profile_url": "https://example.org/",
+      "match_status": "matched",
+      "match_notes": "Synthetic matched fixture; graphic assignment remains unapproved to demonstrate the production gate.",
+      "source_ids": ["demo-background"],
+      "search_query": "\"Jordan Sample\" fictional demonstration",
+      "graphic": {
+        "asset_id": "palette",
+        "evidence_source_id": "demo-background",
+        "caption": "Art example",
+        "approved": false
+      },
+      "special_review": null
+    },
+    {
+      "id": "demo-casey",
+      "registration_ids": ["demo-004"],
+      "entity_kind": "person",
+      "first_name": "Casey",
+      "last_name": "Pending",
+      "title": null,
+      "organization": null,
+      "tags": [null,null,null],
+      "background_summary": "Fictional unresolved fixture. No biography or background tags are inferred.",
+      "profile_url": null,
+      "match_status": "unresolved",
+      "match_notes": "Synthetic unresolved fixture demonstrating honest unknowns.",
+      "source_ids": [],
+      "search_query": "\"Casey Pending\" fictional demonstration",
+      "graphic": null,
+      "special_review": null
+    },
+    {
+      "id": "demo-river",
+      "registration_ids": ["demo-005"],
+      "entity_kind": "person",
+      "first_name": "River",
+      "last_name": null,
+      "title": null,
+      "organization": null,
+      "tags": [null,null,null],
+      "background_summary": "Fictional first-name-only fixture. A surname, title and interests must not be invented.",
+      "profile_url": null,
+      "match_status": "unresolved",
+      "match_notes": "Synthetic incomplete-name fixture, retained separately.",
+      "source_ids": [],
+      "search_query": "\"River\" fictional demonstration",
+      "graphic": null,
+      "special_review": null
+    }
+  ]
+}

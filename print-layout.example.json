@@ -1,0 +1,16 @@
+{
+  "unit": "mm",
+  "sheet_width": null,
+  "sheet_height": null,
+  "badge_width": null,
+  "badge_height": null,
+  "columns": null,
+  "rows": null,
+  "margin_top": null,
+  "margin_left": null,
+  "gap_x": null,
+  "gap_y": null,
+  "safe_inset": null,
+  "stock_reference": null,
+  "notes": "Intentionally unset. Supply manufacturer's stock code, sheet geometry, printable area, safe area and orientation. No historical label size was found in the supplied folder."
+}
