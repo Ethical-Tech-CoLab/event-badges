@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#f3efe6" />
+  <title>The Uncommon Room</title>
+  <meta name="description" content="A private invitation to The Uncommon Room · December 14 · New York" />
+  <style>
+    :root{--paper:#f3efe6;--paper-light:#faf7f0;--ink:#191918;--wine:#642e39;--serif:"Iowan Old Style",Baskerville,"Times New Roman",serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,.78,.22,1)}
+    *{box-sizing:border-box} html{background:var(--paper);color-scheme:light} body{margin:0;min-width:320px;min-height:100svh;background:radial-gradient(circle at 50% 20%,rgba(255,255,255,.5),transparent 50%),var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased} button,a{font:inherit} button{appearance:none}
+    .page{width:100%;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:max(28px,env(safe-area-inset-top)) 20px max(32px,env(safe-area-inset-bottom))}.eyebrow{margin:0 0 clamp(28px,5vh,48px);font-size:10px;font-weight:500;letter-spacing:.34em;text-align:center;text-transform:uppercase}
+    .stage{width:min(92vw,650px);min-height:clamp(340px,57vw,450px);display:grid;place-items:center;perspective:1400px;position:relative}.envelope{--w:min(88vw,520px);position:relative;width:var(--w);aspect-ratio:1.62/1;filter:drop-shadow(0 24px 30px rgba(25,25,24,.16));transform-style:preserve-3d;cursor:pointer;outline:none}.envelope:focus-visible{outline:3px solid var(--wine);outline-offset:12px}.envelope-back{position:absolute;inset:0;z-index:1;overflow:hidden;background:var(--ink)}.lining{position:absolute;z-index:2;top:0;left:0;width:100%;height:60%;background:linear-gradient(135deg,rgba(255,255,255,.025),transparent 35%),var(--wine);clip-path:polygon(0 0,100% 0,50% 100%)}
+    .card{position:absolute;z-index:3;left:8%;bottom:8%;width:84%;height:88%;display:grid;place-items:center;padding:clamp(24px,5vw,46px);background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 38%),var(--paper-light);box-shadow:0 6px 24px rgba(0,0,0,.12);transition:transform 1.15s var(--ease) .28s,box-shadow .8s ease .28s}.card-face{text-align:center}.card-message{margin:0;font-family:var(--serif);font-size:clamp(25px,5.8vw,46px);font-weight:400;line-height:.99;letter-spacing:-.025em}.mark{position:relative;width:clamp(38px,7vw,54px);height:clamp(38px,7vw,54px);margin:clamp(24px,5vw,38px) auto 0;border:2px solid var(--ink);border-right-color:transparent}.mark:before,.mark:after{content:"";position:absolute;right:-2px;width:2px;height:31%;background:var(--ink)}.mark:before{top:0}.mark:after{bottom:0}.outlier{position:absolute;top:50%;right:-14px;width:9px;height:9px;background:var(--wine);transform:translateY(-50%)}
+    .fold-left,.fold-right,.fold-bottom{position:absolute;z-index:5;pointer-events:none}.fold-left{inset:0;background:#20201e;clip-path:polygon(0 0,52% 53%,0 100%)}.fold-right{inset:0;background:#171715;clip-path:polygon(100% 0,48% 53%,100% 100%)}.fold-bottom{inset:0;z-index:6;background:#1b1b19;clip-path:polygon(0 100%,50% 48%,100% 100%)}.flap{position:absolute;z-index:8;top:0;left:0;width:100%;height:56%;background:linear-gradient(150deg,rgba(255,255,255,.025),transparent 40%),var(--ink);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transform:rotateX(0);backface-visibility:hidden;transition:transform 1s var(--ease)}
+    .seal-mark{position:absolute;z-index:9;top:26%;left:50%;width:34px;height:34px;border:1.5px solid var(--paper);border-right-color:transparent;transform:translate(-50%,-50%);opacity:.95;transition:opacity .3s ease}.seal-mark:before,.seal-mark:after{content:"";position:absolute;right:-1.5px;width:1.5px;height:31%;background:var(--paper)}.seal-mark:before{top:0}.seal-mark:after{bottom:0}.seal-mark span{position:absolute;right:-9px;top:50%;width:6px;height:6px;transform:translateY(-50%);background:var(--wine)}
+    .page.is-open .flap{transform:rotateX(180deg)}.page.is-open .seal-mark{opacity:0}.page.is-open .card{transform:translateY(clamp(-130px,-22vw,-175px));box-shadow:0 24px 34px rgba(0,0,0,.16)}
+    .instruction{margin:clamp(18px,4vh,34px) 0 0;border:0;border-bottom:1px solid transparent;padding:8px 2px 6px;background:transparent;color:var(--ink);cursor:pointer;font-size:10px;font-weight:500;letter-spacing:.32em;line-height:1.8;text-transform:uppercase;transition:border-color .2s ease,opacity .3s ease}.instruction:hover,.instruction:focus-visible{border-bottom-color:var(--wine)}.instruction:focus-visible{outline:2px solid var(--wine);outline-offset:5px}.page.is-open .instruction{opacity:0;pointer-events:none}
+    .details{width:min(92vw,590px);max-height:0;overflow:hidden;opacity:0;text-align:center;transform:translateY(24px);transition:opacity .75s ease .65s,transform .75s var(--ease) .65s,max-height .01s linear .55s}.page.is-open .details{max-height:700px;opacity:1;transform:translateY(0)}.brand{margin:6px 0 0;font-family:var(--serif);font-size:clamp(31px,7vw,54px);font-weight:400;letter-spacing:-.025em;line-height:1}.tagline{margin:12px 0 0;font-family:var(--serif);font-size:clamp(16px,3.5vw,20px);font-style:italic;line-height:1.35}.rule{width:42px;height:2px;margin:24px auto;background:var(--wine)}.event-meta{margin:0;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.18em;line-height:2;text-transform:uppercase}.hosts{margin:22px auto 0;max-width:440px;font-family:var(--serif);font-size:15px;line-height:1.55}.actions{margin-top:28px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.accept{display:inline-flex;min-height:48px;align-items:center;justify-content:center;border:1px solid var(--ink);padding:14px 24px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;transition:background-color .2s ease,color .2s ease,transform .2s ease}.accept:hover{background:var(--wine);border-color:var(--wine);transform:translateY(-1px)}.accept:focus-visible,.close:focus-visible{outline:3px solid var(--wine);outline-offset:4px}.close{min-height:48px;border:1px solid var(--ink);padding:14px 20px;background:transparent;color:var(--ink);cursor:pointer;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}.close:hover{background:rgba(25,25,24,.05)}.closing-line{margin:25px 0 0;font-family:var(--serif);font-size:14px;font-style:italic}
+    @media(max-width:520px){.page{justify-content:flex-start;padding-top:max(32px,env(safe-area-inset-top))}.eyebrow{margin-bottom:26px}.stage{min-height:330px}.envelope{--w:min(91vw,430px)}.card{left:7%;width:86%;padding:24px 18px}.page.is-open .card{transform:translateY(-105px)}.details{margin-top:0}.actions{flex-direction:column}.accept,.close{width:min(100%,320px)}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;transition-delay:0ms!important}}
+  </style>
+</head>
+<body>
+  <main class="page" id="invitationPage">
+    <p class="eyebrow">A private invitation</p>
+    <section class="stage" aria-label="The Uncommon Room invitation">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-expanded="false" aria-controls="eventDetails" aria-label="Open your invitation">
+        <div class="envelope-back" aria-hidden="true"></div><div class="lining" aria-hidden="true"></div>
+        <article class="card"><div class="card-face"><h1 class="card-message">WE THINK YOU<br>SHOULD BE IN<br>THIS ROOM.</h1><div class="mark" aria-hidden="true"><span class="outlier"></span></div></div></article>
+        <div class="fold-left" aria-hidden="true"></div><div class="fold-right" aria-hidden="true"></div><div class="fold-bottom" aria-hidden="true"></div><div class="flap" aria-hidden="true"></div><div class="seal-mark" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+    <button class="instruction" id="openInvitation" type="button">Open your invitation</button>
+    <section class="details" id="eventDetails" aria-live="polite" aria-hidden="true">
+      <h2 class="brand">THE UNCOMMON ROOM</h2>
+      <p class="tagline">Where uncommon people meet uncommon ideas.</p>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="event-meta">December 14 · 4:30–7:00 PM<br>New York<br>Wine · Cheese · Conversation</p>
+      <p class="hosts">Hosted by the Ethical Tech CoLab,<br>Yorke Rhodes &amp; our current cohort of students</p>
+      <div class="actions">
+        <a class="accept" href="https://luma.com/g3pykxf0" target="_blank" rel="noopener noreferrer">Accept Invitation</a>
+        <button class="close" id="closeInvitation" type="button">Close</button>
+      </div>
+      <p class="closing-line">Come curious. Leave different.</p>
+    </section>
+  </main>
+  <script>
+    (()=>{"use strict";const page=document.getElementById("invitationPage"),envelope=document.getElementById("envelope"),openButton=document.getElementById("openInvitation"),closeButton=document.getElementById("closeInvitation"),details=document.getElementById("eventDetails");if(!page||!envelope||!openButton||!closeButton||!details)return;let isOpen=false;function openInvitation(){if(isOpen)return;isOpen=true;page.classList.add("is-open");envelope.setAttribute("aria-expanded","true");envelope.setAttribute("aria-label","Invitation opened");details.setAttribute("aria-hidden","false");setTimeout(()=>closeButton.focus({preventScroll:true}),1000)}function closeInvitation(){if(!isOpen)return;isOpen=false;page.classList.remove("is-open");envelope.setAttribute("aria-expanded","false");envelope.setAttribute("aria-label","Open your invitation");details.setAttribute("aria-hidden","true");setTimeout(()=>openButton.focus({preventScroll:true}),200)}openButton.addEventListener("click",openInvitation);envelope.addEventListener("click",openInvitation);closeButton.addEventListener("click",closeInvitation);envelope.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openInvitation()}});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&isOpen)closeInvitation()})})();
+  </script>
+</body>
+</html>

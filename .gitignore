@@ -1,6 +1,7 @@
 # Publish an explicit allowlist only. Actual event files stay local.
 *
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/package.json
 !/badge-tools.mjs
@@ -20,3 +21,17 @@
 !/assets/LUCIDE-LICENSE.txt
 !/assets/JetBrainsMono-Regular.ttf
 !/assets/JetBrainsMono-OFL.txt
+!/docs/
+!/docs/brand/
+!/docs/brand/STYLE-GUIDE.md
+!/docs/brand/references.json
+!/docs/brand/references/
+!/docs/brand/references/uncommon-room-email-envelope.png
+!/docs/brand/references/uncommon-room.html
+!/docs/brand/references/uncommon-room-reminder.png
+!/docs/brand/references/uncommon-room-maroon-inside.png
+!/docs/brand/references/uncommon-room-confirmation.png
+!/docs/brand/references/uncommon-room-luma-square.png
+!/docs/brand/references/uncommon-room-luma-graphic.png
+!/docs/brand/references/uncommon-room-design-high-res.png
+!/docs/brand/references/uncommon-room-design.png

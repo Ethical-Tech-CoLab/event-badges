@@ -13,6 +13,11 @@ Real-event work remains local.
 
 ## Design
 
+**[Uncommon Room style guide](docs/brand/STYLE-GUIDE.md)** documents the brand
+palette, typography, mark, layout, voice, and current badge-specific decisions.
+It includes both supplied visual identity boards and links to all nine original
+reference files, preserved with their [source manifest](docs/brand/references.json).
+
 Three front/back options: Ivory Invitation, Wine Salon and Editorial Split.
 
 - Bold **THE UNCOMMON ROOM** with the invitation-derived open-room mark.
@@ -121,7 +126,12 @@ actual size, without browser headers or footers and with backgrounds enabled.
 
 ## Branding and attribution
 
-Colors and serif/sans stacks follow the
+The [style guide](docs/brand/STYLE-GUIDE.md) distinguishes the identity boards'
+Instrument Serif / Inter direction from the archived invitation's system font
+fallbacks and the badge-specific JetBrains Mono host wordmark. Existing badge
+rendering is unchanged by archiving the references.
+
+Current badge colors and serif/sans stacks follow the
 [official invitation](https://ethical-tech-colab.github.io/land/uncommon-room.html):
 paper `#f3efe6`, light paper `#faf7f0`, ink `#191918`, wine `#642e39`.
 The serif stack is `"Iowan Old Style", Baskerville, "Times New Roman", serif`;

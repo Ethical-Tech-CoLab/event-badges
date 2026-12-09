@@ -1,0 +1,85 @@
+{
+  "description": "User-supplied Uncommon Room reference artwork and invitation snapshot. Original bytes preserved; repository filenames normalized.",
+  "received_date": "2026-12-09",
+  "files": [
+    {
+      "path": "references/uncommon-room-design.png",
+      "original_filename": "uncommon room design.png",
+      "role": "Visual identity board",
+      "bytes": 1589365,
+      "width_px": 768,
+      "height_px": 1152,
+      "sha256": "f16d4419083965d73fabb4140a0fd6ebafab58c37dab30900679856e82c1d395"
+    },
+    {
+      "path": "references/uncommon-room-design-high-res.png",
+      "original_filename": "uncommon room design high res.png",
+      "role": "Distinct visual identity board variant; high-res is a supplied filename, not a resolution claim",
+      "bytes": 1234801,
+      "width_px": 768,
+      "height_px": 1152,
+      "sha256": "059eedf56b82b5d55182a855e6dffbef64ee2f09066110c37808df76e2681830"
+    },
+    {
+      "path": "references/uncommon-room.html",
+      "original_filename": "uncommon-room.html",
+      "role": "Archived invitation HTML, CSS and JavaScript",
+      "bytes": 10329,
+      "sha256": "b3482f90494583837153901975b1a630fb5814b6e9abbdbe12f7e71e29cbd181"
+    },
+    {
+      "path": "references/uncommon-room-email-envelope.png",
+      "original_filename": "uncommon-room-email-envelope.png",
+      "role": "Static email envelope",
+      "bytes": 1125333,
+      "width_px": 1152,
+      "height_px": 768,
+      "sha256": "6e094fc8324290c35379f1b3685b32a3707510ecb8f1f1c258ddf8eb913a10fe"
+    },
+    {
+      "path": "references/uncommon-room-reminder.png",
+      "original_filename": "uncommon room reminder.png",
+      "role": "Maroon reminder campaign card",
+      "bytes": 1138585,
+      "width_px": 768,
+      "height_px": 768,
+      "sha256": "f35a654e43457ba2286eec4c8545fb42df13c245b4605c20d7160455a89e2340"
+    },
+    {
+      "path": "references/uncommon-room-maroon-inside.png",
+      "original_filename": "uncommon room maroon inside.png",
+      "role": "Maroon inner-card message",
+      "bytes": 1074571,
+      "width_px": 768,
+      "height_px": 768,
+      "sha256": "2605cc84008fb97705a5cda997248c08ae4ccd00e83273117639e09a22b1356f"
+    },
+    {
+      "path": "references/uncommon-room-confirmation.png",
+      "original_filename": "uncommon room confirmation.png",
+      "role": "Ivory confirmation campaign card",
+      "bytes": 1072583,
+      "width_px": 768,
+      "height_px": 768,
+      "sha256": "2506d80cbda3405d16cb6ba16ad8a5a43fea7c0e412c47e06aae7e137837d5d9"
+    },
+    {
+      "path": "references/uncommon-room-luma-square.png",
+      "original_filename": "uncommon room luma square.png",
+      "role": "Square Luma artwork with vertical lockup",
+      "bytes": 1080209,
+      "width_px": 768,
+      "height_px": 768,
+      "sha256": "a06723b98f0b0d4173cca801055276dea09682ba4d095c38546b4f4c45bc6a48"
+    },
+    {
+      "path": "references/uncommon-room-luma-graphic.png",
+      "original_filename": "Uncommon room Luma graphic.png",
+      "role": "Landscape Luma artwork",
+      "bytes": 1597953,
+      "width_px": 1152,
+      "height_px": 768,
+      "sha256": "b06ec7d50d2250b32e8a2be76b448ec446a7ad30ef065ffc245b34063b365550"
+    }
+  ]
+}

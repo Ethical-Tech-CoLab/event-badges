@@ -1,0 +1,2 @@
+# Preserve the supplied reference artwork and invitation source byte-for-byte.
+docs/brand/references/* -text
