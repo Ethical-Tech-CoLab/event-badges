@@ -6,6 +6,10 @@
 !/package.json
 !/badge-tools.mjs
 !/badge-tools.test.mjs
+!/review-server.mjs
+!/review-server.test.mjs
+!/review.html
+!/guest-intake.mjs
 !/badge.schema.json
 !/build-site.mjs
 !/guests.example.json

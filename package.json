@@ -3,11 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test badge-tools.test.mjs",
+    "test": "node --test badge-tools.test.mjs review-server.test.mjs",
     "validate": "node badge-tools.mjs validate guests.example.json",
     "build": "node build-site.mjs",
     "validate:local": "node badge-tools.mjs validate guests.json",
-    "build:local": "node badge-tools.mjs build guests.json output"
+    "build:local": "node badge-tools.mjs build guests.json output",
+    "review": "node review-server.mjs guests.example.json",
+    "review:local": "node review-server.mjs guests.json"
   },
   "engines": {"node": ">=20"}
 }

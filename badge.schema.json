@@ -7,6 +7,19 @@
   "properties": {
     "$schema": {"type":"string"},
     "schema_version": {"enum":["1.0"]},
+    "additional_registrations": {
+      "type":"array",
+      "items":{
+        "type":"object","additionalProperties":false,
+        "required":["id","method","source","added_at"],
+        "properties":{
+          "id":{"type":"string","minLength":1},
+          "method":{"enum":["manual","csv"]},
+          "source":{"type":"string","minLength":1},
+          "added_at":{"type":"string","format":"date-time"}
+        }
+      }
+    },
     "event": {
       "type":"object","additionalProperties":false,
       "required":["id","name","date","location","research_date","invitation_url","source_csv","source_registration_count","design","print_layout","brand_approved","font_approved"],

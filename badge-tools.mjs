@@ -11,7 +11,7 @@ const designs = [
   ['editorial', '03 / Editorial Split', 'A wine masthead above an ivory name field. A more structured, editorial treatment.']
 ];
 
-export function parseCsv(text) {
+export function parseCsv(text, { requiredHeaders = ['guest_id', 'name', 'first_name', 'last_name'], validateIds = true, normalizeHeaders = false } = {}) {
   const rows = [];
   let row = [], field = '', quoted = false, closed = false;
   const input = text.replace(/^\uFEFF/, '');
@@ -40,9 +40,10 @@ export function parseCsv(text) {
   if (quoted) throw new Error('Malformed CSV: unterminated quoted field.');
   if (field || row.length || closed) pushRow();
   if (!rows.length) throw new Error('CSV is empty.');
-  const [headers, ...body] = rows;
+  const [originalHeaders, ...body] = rows;
+  const headers = normalizeHeaders ? originalHeaders.map(header => header.trim().toLowerCase().replace(/[\s-]+/g, '_')) : originalHeaders;
   if (new Set(headers).size !== headers.length) throw new Error('CSV contains duplicate column names.');
-  for (const header of ['guest_id', 'name', 'first_name', 'last_name']) {
+  for (const header of requiredHeaders) {
     if (!headers.includes(header)) throw new Error(`CSV is missing required column ${header}.`);
   }
   const records = body.map((cells, index) => {
@@ -50,7 +51,7 @@ export function parseCsv(text) {
     return Object.fromEntries(headers.map((key, j) => [key, cells[j]]));
   });
   const ids = records.map(record => record.guest_id);
-  if (ids.some(id => !id.trim()) || new Set(ids).size !== ids.length) {
+  if (validateIds && (ids.some(id => !id.trim()) || new Set(ids).size !== ids.length)) {
     throw new Error('CSV registration IDs must be nonempty and unique.');
   }
   return records;
@@ -139,7 +140,10 @@ export function validateData(data) {
     if (g.match_status !== 'matched') warnings.push(`${g.id}: ${g.match_status}; do not print as a verified profile.`);
     if (g.tags.includes(null)) warnings.push(`${g.id}: background/tag slots intentionally incomplete.`);
   }
-  if (registrations.size !== data.event.source_registration_count) errors.push('Registration count does not equal source_registration_count.');
+  const additional = (data.additional_registrations || []).map(row => row.id);
+  if (new Set(additional).size !== additional.length) errors.push('Duplicate supplementary registration IDs.');
+  for (const id of additional) if (!registrations.has(id)) errors.push(`Supplementary registration has no profile: ${id}.`);
+  if (registrations.size !== registrationCount(data)) errors.push('Registration count does not equal source CSV plus supplementary registrations.');
   for (const id of Object.keys(data.approvals)) if (!ids.has(id)) errors.push(`Approval refers to unknown guest ${id}.`);
   for (const id of Object.keys(data.graphics)) {
     if (!/^[a-z][a-z0-9-]*$/.test(id)) errors.push(`Invalid graphic asset ID: ${id}.`);
@@ -163,13 +167,20 @@ export function layoutErrors(l) {
 }
 
 export function rosterErrors(data, rows) {
-  const expected = new Set(rows.map(row => row.guest_id));
+  const original = new Set(rows.map(row => row.guest_id));
+  const additional = (data.additional_registrations || []).map(row => row.id);
+  const expected = new Set([...original, ...additional]);
   const actual = new Set(data.guests.flatMap(g => g.registration_ids));
   return [
+    ...additional.filter(id => original.has(id)).map(id => `Supplementary registration duplicates original CSV: ${id}.`),
     ...[...expected].filter(id => !actual.has(id)).map(id => `Missing source registration ${id}.`),
     ...[...actual].filter(id => !expected.has(id)).map(id => `Unknown source registration ${id}.`),
     ...(rows.length !== data.event.source_registration_count ? ['CSV row count changed; re-import and reconcile explicitly.'] : [])
   ];
+}
+
+export function registrationCount(data) {
+  return data.event.source_registration_count + (data.additional_registrations?.length || 0);
 }
 
 export function contentHash(data, guest) {
@@ -216,6 +227,7 @@ export function importRoster(text, template, sourceCsv) {
   };
   data.sources = {};
   data.approvals = {};
+  delete data.additional_registrations;
   data.guests = rows.map(row => {
     const inferred = !row.first_name.trim();
     const parts = row.name.trim().split(/\s+/u);
@@ -368,8 +380,9 @@ export async function buildOutputs(data, root, output) {
     ${designs.map(([id, title, description]) => `<section class="design-section"><p class="eyebrow">${e(title)}</p><p class="design-description">${e(description)}</p><div class="badge-grid">${proof(data, sampleGuest, id)}${backProof(data, id)}</div></section>`).join('')}
     <details><summary>Typography, marks and the personal graphic</summary><p>${e(data.brand.style.font_note)}</p><p>The room SVG is adapted from the official invitation's CSS mark. Dark-field versions recolor that mark ivory. The colored ETC image is omitted from both sides; the stacked host wordmark remains.</p><p>Personal graphics require cited evidence and guest or organizer approval. Demonstration assignments are illustrative only. Palette credit: Lucide / ISC.</p></details></main>`;
   const review = `<main><p class="eyebrow">Organizer working copy / do not publish</p><h1>Meet the room.</h1>${nav}
-    <p class="statline">${data.event.source_registration_count} registrations / ${data.guests.length} retained profiles / ${summary.matched} matched / ${summary.candidate} candidates / ${summary.unresolved} unresolved / ${summary.organization} organization</p>
+    <p class="statline">${registrationCount(data)} registrations / ${data.guests.length} retained profiles / ${summary.matched} matched / ${summary.candidate} candidates / ${summary.unresolved} unresolved / ${summary.organization} organization</p>
     <div class="notice"><strong>Research is not consent or final approval.</strong> Candidate biographies and links describe a possible namesake, not a verified attendee. Nulls mean unknown, not blank text to print. Sources marked search excerpt were surfaced in public search; the full page was not independently inspected. Checked ${e(data.event.research_date)}. No email addresses or phone numbers are included.</div>
+    <p class="muted">To edit this research and work through prioritized decisions, run <code>node review-server.mjs your-event.json</code> using your actual manifest filename. The private local editor saves validated changes and backups. This page is a read-only snapshot.</p>
     <ol class="review-list">${data.guests.map(g => `<li class="review-item" id="${e(g.id)}"><p class="status">${e(g.match_status)} / ${printReasons(data, g).length ? 'not print approved' : 'content approved'}</p><h2>${e(g.first_name)} ${e(g.last_name || '[surname pending]')}</h2>
       <p>${e(g.title || '[title pending]')}${g.organization ? ` / ${e(g.organization)}` : ''}</p>
       <p class="review-tags">${g.tags.map(tag => e(tag || '[background tag pending]')).join(' / ')}</p><p>${e(g.background_summary)}</p>
@@ -384,6 +397,7 @@ export async function buildOutputs(data, root, output) {
     production_ready: false,
     warning: 'DRAFT. Final stock geometry, brand/font approval and individual review are required. Candidate content is not verified.',
     event: data.event,
+    additional_registrations: data.additional_registrations || [],
     brand: data.brand,
     back: {
       logo: data.brand.uncommon_room,
@@ -482,7 +496,7 @@ async function main(args) {
   const { data, root, warnings } = await readBundle(file);
   if (command === 'validate') {
     await loadAssets(data, root);
-    console.log(`Valid schema and exact CSV coverage: ${data.guests.length} profiles / ${data.event.source_registration_count} registrations.`);
+    console.log(`Valid schema and exact source coverage: ${data.guests.length} profiles / ${registrationCount(data)} registrations.`);
     console.log(`${warnings.length} review warnings:\n${warnings.join('\n')}`);
   } else if (command === 'build') {
     if (!target) throw new Error('Specify an output directory.');

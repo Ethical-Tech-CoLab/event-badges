@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Finalize the room | Private research review</title>
+<style>
+:root{color-scheme:light;--paper:#f3efe6;--surface:#faf7f0;--ink:#191918;--wine:#642e39;--line:#c9c1b6;--muted:#615951}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.5 Inter,"Segoe UI",Arial,sans-serif}
+button,input,textarea,select{font:inherit}button,a,input,select,textarea,summary{outline-offset:3px}button{cursor:pointer;border:1px solid var(--line);background:var(--surface);color:inherit;padding:9px 13px;border-radius:4px}button:hover{border-color:var(--wine)}button:disabled{opacity:.5;cursor:wait}.primary{background:var(--wine);color:white;border-color:var(--wine)}
+a{color:var(--wine);text-underline-offset:3px}h1,h2{font-family:Baskerville,"Times New Roman",serif;letter-spacing:-.025em;line-height:1.05}h1{font-size:40px;font-weight:400;margin:8px 0}h2{font-size:31px;font-weight:400;margin:0}h3{font-size:15px;margin:22px 0 10px}
+.top{padding:24px 32px 18px;border-bottom:1px solid var(--line)}.eyebrow{font:11px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.16em;margin:0}.subtitle{color:var(--muted);max-width:950px;margin:8px 0}.header-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.stat{background:var(--surface);border:1px solid var(--line);padding:7px 12px;border-radius:4px;font-size:12px}.stat strong{font-size:19px;margin-right:5px}
+#message{position:sticky;top:0;z-index:3;max-height:30vh;overflow:auto;white-space:pre-wrap;padding:10px 16px;margin:0 32px;border-left:3px solid var(--wine);background:var(--surface)}#message:empty{display:none}#message[data-error="true"]{color:#8e2020;border-color:#8e2020}#event-blockers{margin:12px 32px;color:var(--muted);font-size:12px}
+.workspace{display:grid;grid-template-columns:300px minmax(0,1fr);max-width:1500px;margin:auto}.queue{padding:22px 18px 30px 32px;border-right:1px solid var(--line);position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}.queue label{font-size:12px}.queue input,.queue select{margin-bottom:10px}.queue-meta{font-size:12px;color:var(--muted);margin:7px 0 10px}
+#guest-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}.queue-button{width:100%;text-align:left;padding:11px 12px;background:transparent}.queue-button[aria-current="true"]{border:1px solid var(--wine);background:var(--surface);box-shadow:inset 3px 0 var(--wine)}.queue-button strong{display:block;font-weight:600}.queue-button small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4}.queue-button .category{color:var(--wine);text-transform:uppercase;letter-spacing:.06em;font-size:10px}
+.editor{padding:26px 32px 80px;min-width:0}.panel-heading{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}#guest-meta{font-size:12px;color:var(--muted);margin:8px 0}.reasons{padding:12px 16px;border:1px solid var(--line);background:var(--surface);margin:16px 0}.reasons h3{margin:0 0 5px}.reasons ul{margin:0;padding-left:18px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px}.span-two{grid-column:1/-1}.tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}label{display:block;font-size:12px;font-weight:600}input:not([type="checkbox"]),select,textarea{display:block;width:100%;padding:9px 10px;border:1px solid #b8afa4;background:white;color:var(--ink);border-radius:4px;margin-top:4px}textarea{resize:vertical;min-height:84px;line-height:1.5}input[type="checkbox"]{margin-right:7px;accent-color:var(--wine)}.check{display:flex;align-items:flex-start;font-weight:400;font-size:13px;margin:10px 0}.hint{font-size:12px;color:var(--muted);margin:5px 0 12px}.text-link{font-size:12px}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:600}.source{border:1px solid var(--line);padding:13px 14px;margin:10px 0;background:var(--surface);border-radius:4px}.source-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.source-head code{overflow-wrap:anywhere;font-size:11px}.source-head button{font-size:11px;padding:4px 8px}.source .hint{margin-bottom:0}
+.save-bar{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:14px 0 8px;margin-top:26px}.approval-box{margin-bottom:12px}.approval-box input[type="text"]{max-width:380px}.save-state{font-size:12px;color:var(--muted)}.save-state.dirty{color:var(--wine);font-weight:600}.raw{min-height:500px;font:12px/1.5 Consolas,monospace;tab-size:2}.hidden,[hidden]{display:none!important}.raw-actions{margin-top:12px}
+.hint code{overflow-wrap:anywhere}.intake-results{padding-left:20px;max-height:360px;overflow:auto;overflow-wrap:anywhere}.intake-results li{padding:7px 0;border-bottom:1px solid var(--line)}.intake-results small{display:block;color:var(--muted)}#csv-text{font:12px/1.5 Consolas,monospace;min-height:160px}#intake-preview{margin:18px 0;border:1px solid var(--line);padding:16px;background:var(--surface)}
+@media(max-width:850px){.top{padding:20px}.workspace{grid-template-columns:240px minmax(0,1fr)}.queue{padding:20px 12px}.editor{padding:22px 20px 50px}.grid,.tags{grid-template-columns:1fr}.span-two{grid-column:auto}#message{margin:0 20px}.save-bar .toolbar button{flex:1}}
+@media(max-width:600px){.workspace{display:block}.queue{position:static;max-height:310px;border-right:0;border-bottom:1px solid var(--line)}h1{font-size:34px}.editor{padding:20px 16px}.top{padding:18px 16px}#event-blockers{margin-inline:16px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="header-row"><div><p class="eyebrow">The Uncommon Room / private research workspace</p><h1>Finalize the room.</h1></div>
+    <div class="toolbar"><button id="add-guest" class="primary" type="button">Add guest</button><button id="import-csv" type="button">Import CSV</button><button id="reload" type="button">Reload from disk</button><button id="download" type="button">Download JSON</button><button id="raw-toggle" type="button">Edit full JSON</button></div>
+  </div>
+  <p class="subtitle">Resolve identity and missing information first, then permissions and graphics, then content approval. Edits stay on this computer; nothing is sent to GitHub. Every save is validated and backed up.</p>
+  <div id="stats" class="stats" aria-label="Review progress"></div>
+</header>
+<p id="event-blockers"></p>
+<div id="message" role="status" aria-live="polite"></div>
+<main class="workspace">
+  <aside class="queue" aria-label="Prioritized guest queue">
+    <label for="search">Find a person or organization</label><input id="search" type="search" placeholder="Name, organization, tag...">
+    <label for="filter">Review queue</label>
+    <select id="filter"><option value="pending">Needs review (priority order)</option><option value="identity">Identity / missing details</option><option value="permission">Permissions / graphics</option><option value="approval">Ready for content review</option><option value="approved">Content approved</option><option value="all">Everyone</option></select>
+    <p id="queue-meta" class="queue-meta"></p><ol id="guest-list"></ol>
+  </aside>
+  <section class="editor" aria-label="Guest research editor">
+    <section id="intake-panel" hidden>
+      <h2 id="intake-heading">Add a guest</h2>
+      <p class="hint">Append only: existing profiles, evidence and approvals are never overwritten. New guests enter the review queue without approval. “Professional details” means background and qualifications, not login credentials.</p>
+      <form id="intake-form">
+        <div id="manual-fields">
+          <div class="grid">
+            <label>First name<input name="first_name" autocomplete="off"></label>
+            <label>Last name<input name="last_name" autocomplete="off"></label>
+            <label>Registration ID (optional)<input name="guest_id" autocomplete="off"></label>
+            <label>Organization<input name="organization" autocomplete="off"></label>
+          </div>
+          <p class="hint">Enter just a name to investigate, or expand the fields below to provide professional details now.</p>
+          <details><summary>Enter professional details and evidence</summary>
+            <div class="grid">
+              <label>Professional title<input name="title" autocomplete="off"></label>
+              <label>Public profile URL<input name="profile_url" type="url" autocomplete="off"></label>
+              <div class="span-two tags"><label>Tag 1<input name="tag1"></label><label>Tag 2<input name="tag2"></label><label>Tag 3<input name="tag3"></label></div>
+              <label class="span-two">Background / qualifications<textarea name="background_summary" rows="3"></textarea></label>
+              <label>Evidence label<input name="source_label" placeholder="How these facts were confirmed"></label>
+              <label>Evidence URL (optional for direct confirmation)<input name="source_url" type="url"></label>
+              <label>Evidence access<select name="source_access"><option value="">Choose if supplying evidence...</option><option value="guest_confirmed">Guest / organizer confirmed</option><option value="page_read">Full page inspected</option><option value="search_excerpt">Search excerpt inspected</option></select></label>
+            </div>
+          </details>
+        </div>
+        <div id="csv-fields" hidden>
+          <label for="csv-file">Choose a guest CSV<input id="csv-file" type="file" accept=".csv,text/csv"></label>
+          <label for="csv-text">Or paste CSV<textarea id="csv-text" spellcheck="false" placeholder="guest_id,first_name,last_name,title,organization"></textarea></label>
+          <p class="hint">Use <code>name</code> or <code>first_name</code> / <code>last_name</code>. Optional: <code>guest_id,title,organization,tag1,tag2,tag3,background_summary,profile_url,source_label,source_url,source_access</code>. Headers ignore case and spaces. Tags may also be three pipe-separated values in <code>tags</code>. Contacts and all other columns are ignored and listed in the preview.</p>
+          <p class="hint">Existing registration IDs are always skipped, including IDs merged into an approved profile. Without an ID, a stable name-and-organization key prevents repeating the same import. A changed name/organization can create a new key: use stable guest IDs for future imports. Original registration CSV is never edited.</p>
+        </div>
+        <label class="check"><input id="allow-same-name" type="checkbox">I confirmed same-name rows are different people; add them separately rather than skipping. Existing IDs are still skipped. Use a distinct registration ID when necessary.</label>
+        <div class="toolbar raw-actions"><button id="preview-intake" type="submit">Preview additions</button><button id="cancel-intake" type="button">Cancel</button></div>
+        <section id="intake-preview" hidden aria-live="polite">
+          <h3 id="intake-summary"></h3><p id="ignored-columns" class="hint"></p><ol id="intake-rows" class="intake-results"></ol>
+          <button id="apply-intake" class="primary" type="button" disabled>Add previewed guests</button>
+          <p class="hint">Only new profiles are appended. A backup is created before saving. Existing approvals are preserved exactly.</p>
+        </section>
+      </form>
+    </section>
+    <div id="profile-panel" hidden>
+      <div class="panel-heading"><h2 id="guest-heading"></h2><button id="next" type="button">Next to review</button></div>
+      <p id="guest-meta"></p>
+      <div class="reasons"><h3>Review priorities</h3><ul id="reasons"></ul></div>
+      <p class="toolbar"><a id="public-search" class="text-link" target="_blank" rel="noreferrer noopener">Search public sources</a><a id="public-profile" class="text-link" target="_blank" rel="noreferrer noopener">Open current profile</a></p>
+      <form id="profile-form">
+        <h3>Identity &amp; badge wording</h3>
+        <p class="hint">Only mark a match after confirming the attendee, not just a namesake. Blank optional fields save as null. No information is inferred automatically.</p>
+        <div class="grid">
+          <label>First name<input name="first_name" required autocomplete="off"></label>
+          <label>Last name<input name="last_name" autocomplete="off"></label>
+          <label>Identity status<select name="match_status"><option value="unresolved">Unresolved</option><option value="candidate">Candidate only</option><option value="matched">Matched / confirmed</option><option value="organization">Organization registration</option></select></label>
+          <label>Registration type<select name="entity_kind"><option value="person">Person</option><option value="organization">Organization</option></select></label>
+          <label>Title on badge<input name="title" autocomplete="off"></label>
+          <label>Organization<input name="organization" autocomplete="off"></label>
+          <div class="span-two"><label>Three background tags</label><div class="tags"><label>Tag 1<input name="tag0" autocomplete="off"></label><label>Tag 2<input name="tag1" autocomplete="off"></label><label>Tag 3<input name="tag2" autocomplete="off"></label></div><p class="hint">One to three words each. Leave unknown tags blank; do not invent interests.</p></div>
+          <label class="span-two">Background summary<textarea name="background_summary" rows="4" required></textarea></label>
+          <label class="span-two">Public profile / external source URL<input name="profile_url" type="url" autocomplete="off"></label>
+          <label class="span-two">Identity notes / what still needs confirmation<textarea name="match_notes" rows="3" required></textarea></label>
+          <label class="span-two">Public-name search query<input name="search_query" required autocomplete="off"></label>
+        </div>
+        <h3>Evidence</h3>
+        <p class="hint">Edit labels and URLs, record what you actually checked, or add guest-confirmed information. Sources may be shared: changing one can invalidate other guests' approvals. Detaching a source does not delete it from the library.</p>
+        <div id="sources"></div><button id="add-source" type="button">Add supporting source</button>
+        <details id="graphic-details"><summary>Personal graphic &amp; permission review</summary>
+          <p class="hint">No sourced association means no personal graphic. Approval is explicit, never inferred.</p>
+          <div class="grid">
+            <label>Graphic asset<select name="graphic_asset"></select></label>
+            <label>Caption<input name="graphic_caption"></label>
+            <label class="span-two">Evidence source ID<input name="graphic_evidence"></label>
+          </div>
+          <label class="check"><input name="graphic_approved" type="checkbox">The guest or organizer approved this graphic assignment.</label>
+          <label>Additional permission requirement<textarea name="special_review" rows="2"></textarea></label>
+        </details>
+        <details><summary>Duplicate registration reconciliation</summary>
+          <p class="hint">Only merge after confirming both registrations are the same person. The selected keeper retains its biography; registration IDs are combined. This profile is removed. A backup preserves the original and the keeper's approval becomes stale.</p>
+          <label>Keep this other profile<select id="merge-target"></select></label>
+          <label class="check"><input id="merge-confirmed" type="checkbox">I confirmed these registrations are the same person.</label>
+          <button id="merge" type="button">Merge registrations &amp; save</button>
+        </details>
+        <div class="approval-box">
+            <h3>Final content review</h3>
+            <label>Reviewer name (required only for approval)<input id="reviewer" type="text" autocomplete="off"></label>
+            <label class="check"><input id="content-confirmed" type="checkbox">I verified the identity, spelling, title, tags, summary and supporting evidence.</label>
+            <label class="check" id="special-label"><input id="special-confirmed" type="checkbox">I completed the additional permission review described above.</label>
+        </div>
+        <div class="save-bar">
+          <div class="toolbar"><button id="save" class="primary" type="submit">Save changes</button><button id="approve" type="button">Save &amp; approve</button><span id="save-state" class="save-state"></span></div>
+          <p class="hint">Saves update the research JSON, not the generated print proofs. Rebuild local drafts after reviewing. Content approval does not approve label geometry or branding.</p>
+        </div>
+      </form>
+    </div>
+    <section id="raw-panel" hidden>
+      <h2>Full research JSON</h2>
+      <p class="hint">Advanced editing for the entire manifest. Saves validate schema, tag limits and exact registration coverage. Approval records are server-managed. Changing shared evidence invalidates dependent approvals. Do not add contact information.</p>
+      <label for="raw-json">Manifest JSON</label><textarea id="raw-json" class="raw" spellcheck="false"></textarea>
+      <div class="toolbar raw-actions"><button id="save-raw" class="primary" type="button">Validate &amp; save JSON</button><button id="close-raw" type="button">Back to profiles</button></div>
+    </section>
+    <p id="empty">Loading your local research...</p>
+  </section>
+</main>
+<script nonce="__NONCE__" type="module">
+const $ = id => document.getElementById(id);
+const form = $('profile-form');
+const token = location.hash.slice(1);
+let snapshot, selectedId, baseline, dirty = false, busy = false, rawMode = false;
+let intakeMode = null, intakePreview = null, manualRegistration = '', csvFilename = '';
+const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const value = name => form.elements.namedItem(name).value.trim();
+const optional = name => value(name) || null;
+const nameOf = guest => [guest.first_name, guest.last_name].filter(Boolean).join(' ');
+const selected = () => snapshot?.data.guests.find(guest => guest.id === selectedId);
+const safeUrl = url => { try { const u = new URL(url); return ['http:','https:'].includes(u.protocol) ? u.href : null; } catch { return null; } };
+function message(text = '', error = false) { $('message').textContent = text; $('message').dataset.error = String(error); }
+function setDirty(next = true) { dirty = next; $('save-state').textContent = next ? 'Unsaved edits' : 'Saved on disk'; $('save-state').classList.toggle('dirty', next); }
+function allowDiscard() { return !dirty || confirm('Discard unsaved edits? Download JSON first if you need to keep them.'); }
+function setBusy(next) {
+  busy = next;
+  document.querySelectorAll('button').forEach(button => { button.disabled = next; });
+  $('search').disabled = next; $('filter').disabled = next;
+  form.querySelectorAll('input,textarea,select').forEach(control => { control.disabled = next; });
+  $('raw-json').disabled = next;
+  $('intake-form').querySelectorAll('input,textarea,select').forEach(control => {
+    control.disabled = next || (control.closest('#manual-fields') ? intakeMode !== 'manual' : control.closest('#csv-fields') ? intakeMode !== 'csv' : false);
+  });
+  $('apply-intake').disabled = next || !intakePreview?.added;
+}
+async function api(method, body, endpoint = '/api/review') {
+  const response = await fetch(endpoint, {
+    method, cache:'no-store',
+    headers: { Authorization:`Bearer ${token}`, ...(body ? {'Content-Type':'application/json'} : {}) },
+    ...(body ? {body:JSON.stringify(body)} : {})
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || `Local server returned HTTP ${response.status}`);
+  return result;
+}
+function rows() {
+  if (!snapshot) return [];
+  const query = $('search').value.trim().toLowerCase(), filter = $('filter').value;
+  return snapshot.queue.filter(row => {
+    const guest = snapshot.data.guests.find(g => g.id === row.id);
+    return (filter === 'all' || (filter === 'pending' ? !row.approved : filter === row.category))
+      && [row.name, guest.organization, ...guest.tags, ...row.reasons].join(' ').toLowerCase().includes(query);
+  });
+}
+const labels = {identity:'Identity decision', permission:'Permissions / graphic', approval:'Content review', approved:'Content approved'};
+function renderQueue() {
+  if (!snapshot) return;
+  $('stats').innerHTML = [['total','Profiles'],['identity','Identity decisions'],['permission','Permissions / graphics'],['approval','Content reviews'],['approved','Approved']].map(([key,label]) =>
+    `<span class="stat"><strong>${snapshot.counts[key]}</strong>${label}</span>`).join('');
+  const list = rows();
+  $('queue-meta').textContent = `${list.length} shown / ${snapshot.counts.total} profiles. Highest priority first.`;
+  $('guest-list').innerHTML = list.map(row =>
+    `<li><button type="button" class="queue-button" data-id="${e(row.id)}" aria-current="${row.id === selectedId}"><span class="category">${labels[row.category]}</span><strong>${e(row.name)}</strong><small>${e(row.reasons[0] || 'Reviewed and approved')}</small></button></li>`).join('');
+}
+function renderSource(id, source) {
+  const uses = snapshot.data.guests.filter(g => g.source_ids.includes(id)).length;
+  return `<section class="source" data-source-id="${e(id)}"><div class="source-head"><code>${e(id)}</code><button type="button" data-remove-source>Detach</button></div>
+    <div class="grid"><label class="span-two">Source label<input data-source="label" value="${e(source.label)}" required></label>
+    <label>Public URL (blank for direct confirmation)<input data-source="url" type="url" value="${e(source.url)}"></label>
+    <label>Evidence inspected<select data-source="access">${[['search_excerpt','Search excerpt only'],['page_read','Full page inspected'],['guest_confirmed','Guest / organizer confirmed']].map(([v,label])=>`<option value="${v}" ${v===source.access?'selected':''}>${label}</option>`).join('')}</select></label></div>
+    <p class="hint">${uses > 1 ? `Shared by ${uses} profiles. Edits affect all of them.` : 'Attached to this profile.'} ${safeUrl(source.url) ? `<a href="${e(safeUrl(source.url))}" target="_blank" rel="noreferrer noopener">Open saved source</a>` : ''}</p></section>`;
+}
+function showGuest(id) {
+  intakeMode = null; intakePreview = null; $('intake-panel').hidden = true;
+  selectedId = id;
+  const guest = selected();
+  $('raw-panel').hidden = true; rawMode = false;
+  $('profile-panel').hidden = !guest; $('empty').hidden = Boolean(guest);
+  if (!guest) { $('empty').textContent = 'No profiles in this queue. Change the filter to continue.'; renderQueue(); setDirty(false); return; }
+  baseline = structuredClone(guest);
+  $('guest-heading').textContent = nameOf(guest);
+  $('guest-meta').textContent = `${guest.id} / ${guest.match_status} / ${guest.registration_ids.length} registration(s). ${snapshot.filename}`;
+  const row = snapshot.queue.find(item => item.id === id);
+  $('reasons').innerHTML = (row.reasons.length ? row.reasons : ['Content approved. Any content or evidence changes require a fresh approval.']).map(reason=>`<li>${e(reason)}</li>`).join('');
+  const url = safeUrl(guest.profile_url);
+  $('public-profile').hidden = !url;
+  if (url) $('public-profile').href = url; else $('public-profile').removeAttribute('href');
+  $('public-search').href = `https://www.google.com/search?q=${encodeURIComponent(guest.search_query)}`;
+  for (const key of ['first_name','last_name','title','organization','entity_kind','match_status','background_summary','profile_url','match_notes','search_query','special_review']) {
+    form.elements.namedItem(key).value = guest[key] ?? '';
+  }
+  guest.tags.forEach((tag,index)=> { form.elements.namedItem(`tag${index}`).value = tag ?? ''; });
+  $('sources').innerHTML = guest.source_ids.map(sourceId=>renderSource(sourceId,snapshot.data.sources[sourceId])).join('');
+  form.elements.graphic_asset.innerHTML = '<option value="">No graphic</option>' + Object.entries(snapshot.data.graphics).map(([key,asset])=>`<option value="${e(key)}">${e(asset.label)}</option>`).join('');
+  form.elements.graphic_asset.value = guest.graphic?.asset_id || '';
+  form.elements.graphic_caption.value = guest.graphic?.caption || '';
+  form.elements.graphic_evidence.value = guest.graphic?.evidence_source_id || '';
+  form.elements.graphic_approved.checked = guest.graphic?.approved || false;
+  $('graphic-details').open = Boolean(guest.graphic || guest.special_review);
+  $('special-label').hidden = !guest.special_review;
+  $('content-confirmed').checked = false; $('special-confirmed').checked = false;
+  $('merge-target').innerHTML = '<option value="">Choose the confirmed keeper...</option>' + snapshot.data.guests.filter(g=>g.id!==id).map(g=>`<option value="${e(g.id)}">${e(nameOf(g))} / ${e(g.id)}</option>`).join('');
+  $('merge-confirmed').checked = false;
+  renderQueue(); setDirty(false);
+}
+function editedData() {
+  if (intakeMode) throw new Error('Finish or cancel the intake preview before editing or downloading the research JSON. New guests are not saved until you click Add previewed guests.');
+  if (rawMode) {
+    try { return JSON.parse($('raw-json').value); }
+    catch (error) { throw new Error(`JSON syntax error: ${error.message}`); }
+  }
+  const data = structuredClone(snapshot.data);
+  if (!selected()) return data;
+  const guest = structuredClone(baseline);
+  for (const key of ['first_name','entity_kind','match_status','background_summary','match_notes','search_query']) guest[key] = value(key);
+  for (const key of ['last_name','title','organization','profile_url','special_review']) guest[key] = optional(key);
+  guest.tags = [0,1,2].map(index=>optional(`tag${index}`));
+  guest.source_ids = [];
+  for (const row of $('sources').children) {
+    const id = row.dataset.sourceId;
+    guest.source_ids.push(id);
+    Object.defineProperty(data.sources,id,{value:{
+      label:row.querySelector('[data-source="label"]').value.trim(),
+      url:row.querySelector('[data-source="url"]').value.trim() || null,
+      access:row.querySelector('[data-source="access"]').value
+    },writable:true,enumerable:true,configurable:true});
+  }
+  guest.graphic = value('graphic_asset') ? {
+    asset_id:value('graphic_asset'), evidence_source_id:value('graphic_evidence'),
+    caption:value('graphic_caption'), approved:form.elements.graphic_approved.checked
+  } : null;
+  data.guests[data.guests.findIndex(g=>g.id===guest.id)] = guest;
+  return data;
+}
+async function saveData(data, approval, focusId = selectedId) {
+  setBusy(true); message('Validating and saving...');
+  try {
+    const result = await api('PUT', {revision:snapshot.revision,data,...(approval?{approval}:{})});
+    snapshot = result;
+    $('event-blockers').textContent = result.eventBlockers.join(' ');
+    showGuest(result.data.guests.some(g=>g.id===focusId) ? focusId : rows()[0]?.id);
+    message(`Saved ${result.filename}.${result.backup ? ` Backup: .badge-review-backups\\${result.backup}` : ' No file changes were needed.'}${approval ? ' Content approval recorded.' : ''}`);
+  } catch (error) { message(`${error.message}\nYour edits remain in this page.`,true); }
+  finally { setBusy(false); }
+}
+async function load() {
+  if (!allowDiscard()) return;
+  setBusy(true);
+  try {
+    snapshot = await api('GET');
+    $('event-blockers').textContent = snapshot.eventBlockers.join(' ');
+    showGuest(rows()[0]?.id); message(`Loaded ${snapshot.filename}. Saves affect this local file only.`);
+  } catch (error) { message(error.message,true); $('empty').textContent = 'Could not load the research. Keep this page open and check the local server.'; }
+  finally { setBusy(false); }
+}
+function attempt(fn) { return () => { try { fn(); } catch(error) { message(error.message,true); } }; }
+$('guest-list').addEventListener('click',event=> {
+  const button = event.target.closest('[data-id]');
+  if (button && !busy && allowDiscard()) { showGuest(button.dataset.id); message(); }
+});
+for (const id of ['search','filter']) $(id).addEventListener('input',()=>renderQueue());
+$('next').addEventListener('click',()=> {
+  if (!allowDiscard()) return;
+  const queue = rows(), index = queue.findIndex(row=>row.id===selectedId);
+  showGuest(queue[(index+1)%queue.length]?.id); message();
+});
+form.addEventListener('input',()=> {
+  setDirty(); $('content-confirmed').checked = false;
+  $('special-confirmed').checked = false;
+  $('special-label').hidden = !value('special_review');
+});
+form.addEventListener('submit',event=> {
+  event.preventDefault();
+  try { saveData(editedData()); } catch(error) { message(error.message,true); }
+});
+$('approve').addEventListener('click',attempt(()=> {
+  if (!$('content-confirmed').checked) throw new Error('Confirm that you verified the content before approving.');
+  if (!$('reviewer').value.trim()) throw new Error('Enter your reviewer name before approving.');
+  const data = editedData();
+  if (data.guests.find(g=>g.id===selectedId).special_review && !$('special-confirmed').checked) throw new Error('Complete and confirm the additional permission review.');
+  saveData(data,{guest_id:selectedId,reviewer:$('reviewer').value.trim(),special_review_completed:$('special-confirmed').checked});
+}));
+// Approval confirmation must remain checked when the checkbox itself is changed.
+$('content-confirmed').addEventListener('input',event=>event.stopPropagation());
+$('reviewer').addEventListener('input',event=>event.stopPropagation());
+$('special-confirmed').addEventListener('input',event=>event.stopPropagation());
+$('sources').addEventListener('click',event=> {
+  if (event.target.closest('[data-remove-source]')) { event.target.closest('.source').remove(); setDirty(); $('content-confirmed').checked = false; }
+});
+$('add-source').addEventListener('click',()=> {
+  let n=1, id;
+  do { id = `${selectedId}-review-${n++}`; } while (Object.hasOwn(snapshot.data.sources,id) || [...$('sources').children].some(row=>row.dataset.sourceId===id));
+  $('sources').insertAdjacentHTML('beforeend',renderSource(id,{label:'',url:null,access:'search_excerpt'}));
+  $('sources').lastElementChild.querySelector('input').focus(); setDirty(); $('content-confirmed').checked=false;
+});
+$('merge').addEventListener('click',attempt(()=> {
+  if (!$('merge-confirmed').checked || !$('merge-target').value) throw new Error('Choose a keeper and confirm these registrations are the same person.');
+  if (dirty && !confirm('Merge uses the keeper biography, not edits to this profile. Continue and save the merge?')) return;
+  const data=structuredClone(snapshot.data), keeper=data.guests.find(g=>g.id===$('merge-target').value), removed=selected();
+  keeper.registration_ids=[...new Set([...keeper.registration_ids,...removed.registration_ids])];
+  data.guests=data.guests.filter(g=>g.id!==selectedId); delete data.approvals[selectedId];
+  saveData(data,null,keeper.id);
+}));
+$('reload').addEventListener('click',load);
+$('raw-toggle').addEventListener('click',attempt(()=> {
+  if (rawMode) return;
+  $('raw-json').value=JSON.stringify(editedData(),null,2); rawMode=true;
+  $('profile-panel').hidden=true; $('empty').hidden=true; $('raw-panel').hidden=false;
+}));
+function openIntake(mode) {
+  if (!snapshot) { message('Load the research first.',true); return; }
+  if (!allowDiscard()) return;
+  intakeMode = mode; intakePreview = null; manualRegistration = `manual-${crypto.randomUUID()}`; csvFilename = '';
+  rawMode = false; $('intake-form').reset();
+  $('intake-panel').hidden = false; $('profile-panel').hidden = true; $('raw-panel').hidden = true; $('empty').hidden = true;
+  $('manual-fields').hidden = mode !== 'manual'; $('csv-fields').hidden = mode !== 'csv';
+  $('intake-heading').textContent = mode === 'manual' ? 'Add a guest' : 'Append guests from CSV';
+  $('intake-preview').hidden = true;
+  setDirty(false); setBusy(false); message();
+  if (mode === 'manual') $('intake-form').elements.first_name.focus(); else $('csv-text').focus();
+}
+function resetIntakePreview() {
+  intakePreview = null; $('intake-preview').hidden = true; $('apply-intake').disabled = true; setDirty();
+}
+function intakeInput() {
+  const input = {kind:intakeMode,allow_same_name:$('allow-same-name').checked};
+  if (intakeMode === 'manual') {
+    input.person = Object.fromEntries([...$('manual-fields').querySelectorAll('[name]')].map(control=>[control.name,control.value.trim()]));
+    input.person.guest_id ||= manualRegistration;
+  } else {
+    input.csv = $('csv-text').value; input.filename = csvFilename || 'Pasted CSV';
+  }
+  return input;
+}
+async function previewIntake() {
+  setBusy(true); message('Checking additions; no records are being changed...');
+  try {
+    const input = intakeInput(), revision = snapshot.revision;
+    const result = await api('POST',{revision,intake:input,preview:true},'/api/intake');
+    intakePreview = {...result,input,revision};
+    $('intake-preview').hidden = false;
+    $('intake-summary').textContent = `${result.added} to add / ${result.skipped} skipped`;
+    $('ignored-columns').textContent = result.ignored_columns.length ? `Ignored columns (not saved): ${result.ignored_columns.join(', ')}` : 'Only supported professional fields are imported.';
+    $('intake-rows').innerHTML = result.entries.map(row=>`<li><strong>${row.action === 'add' ? 'ADD' : 'SKIP'} / ${e(row.name)}</strong><small>Row ${row.row}: ${e(row.reason)}</small></li>`).join('');
+    message('Preview only. Existing profiles and approvals are unchanged.');
+  } catch(error) { intakePreview=null; $('intake-preview').hidden=true; message(error.message,true); }
+  finally { setBusy(false); }
+}
+$('add-guest').addEventListener('click',()=>openIntake('manual'));
+$('import-csv').addEventListener('click',()=>openIntake('csv'));
+$('intake-form').addEventListener('input',resetIntakePreview);
+$('intake-form').addEventListener('submit',event=>{event.preventDefault();previewIntake();});
+$('csv-file').addEventListener('change',async()=> {
+  const file=$('csv-file').files[0];
+  if (!file) return;
+  resetIntakePreview(); setBusy(true);
+  try {
+    if (file.size>1024*1024) throw new Error('Use a CSV of 1 MB or less (at most 2,000 rows).');
+    $('csv-text').value=await file.text(); csvFilename=file.name;
+    message(`Loaded ${file.name} locally. Preview before adding.`);
+  } catch(error) { $('csv-text').value=''; csvFilename=''; message(error.message,true); }
+  finally { setBusy(false); }
+});
+$('cancel-intake').addEventListener('click',()=>{if(allowDiscard()){showGuest(selectedId);setBusy(false);message();}});
+$('apply-intake').addEventListener('click',async()=> {
+  if (!intakePreview?.added) return;
+  const preview=intakePreview;
+  setBusy(true); message('Appending previewed guests...');
+  try {
+    const result=await api('POST',{revision:preview.revision,intake:preview.input,preview:false,preview_hash:preview.preview_hash},'/api/intake');
+    snapshot=result; $('filter').value='pending'; $('search').value='';
+    $('event-blockers').textContent=result.eventBlockers.join(' ');
+    showGuest(result.added_ids[0]);
+    message(`Added ${result.added}; skipped ${result.skipped}. Existing profiles and approvals preserved.${result.backup ? ` Backup: .badge-review-backups\\${result.backup}` : ''}`);
+  } catch(error) { message(`${error.message}\nThe intake fields remain available. No existing profile was replaced.`,true); }
+  finally { setBusy(false); }
+});
+$('raw-json').addEventListener('input',()=>setDirty());
+$('close-raw').addEventListener('click',()=> { if (allowDiscard()) showGuest(selectedId); });
+$('save-raw').addEventListener('click',attempt(()=>saveData(editedData())));
+$('download').addEventListener('click',attempt(()=> {
+  if (!snapshot) throw new Error('Load a manifest first.');
+  const blob=new Blob([JSON.stringify(editedData(),null,2)+'\n'],{type:'application/json'});
+  const url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url; a.download=snapshot.filename.replace(/\.json$/i,'')+'.review.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+  message('Downloaded a local JSON copy. Unsaved edits are not yet saved to the original file.');
+}));
+window.addEventListener('beforeunload',event=> { if (dirty) { event.preventDefault(); event.returnValue=''; } });
+window.addEventListener('keydown',event=> {
+  if ((event.ctrlKey||event.metaKey)&&event.key==='s') { event.preventDefault(); if (!busy&&snapshot) { try { if(intakeMode) previewIntake(); else saveData(editedData()); } catch(error) { message(error.message,true); } } }
+});
+await load();
+</script>
+</body>
+</html>
